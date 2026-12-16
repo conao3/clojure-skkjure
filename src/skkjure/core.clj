@@ -1,23 +1,28 @@
 (ns skkjure.core
   (:require
+   [clojure.tools.logging :as log]
    [com.stuartsierra.component :as component]
-   [skkjure.serve :as c.serve]
-   [clojure.tools.logging :as log]))
+   [skkjure.serve :as serve]))
 
 (defrecord Server [server]
   component/Lifecycle
   (start [this]
-    (log/info "Starting Server...")
-    (let [server (c.serve/start)]
-      (log/info "Started Server")
-      (assoc this :server server)))
+    (if server
+      this
+      (do
+        (log/info "Starting SKK server")
+        (assoc this :server (serve/start (:options this))))))
 
   (stop [this]
-    (log/info "Stopping Server...")
-    (server :timeout 1000)
-    (log/info "Stopped Server")
-    (assoc this :server nil)))
+    (if server
+      (do
+        (serve/stop server)
+        (log/info "Stopped SKK server")
+        (assoc this :server nil))
+      this)))
 
-(defn new-system []
-  (component/system-map
-   :server (map->Server {})))
+(defn new-system
+  ([] (new-system {}))
+  ([options]
+   (component/system-map
+    :server (map->Server {:options options}))))

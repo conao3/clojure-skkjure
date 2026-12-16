@@ -5,6 +5,7 @@
   org.slf4j/slf4j-simple {:mvn/version "2.0.20"}
   http-kit/http-kit {:mvn/version "2.9.0"}
   com.github.clj-easy/graal-build-time {:mvn/version "1.0.6"}
+  com.github.clojure-lsp/jsonrpc4clj {:mvn/version "1.0.2"}
   com.github.clojure-lsp/lsp4clj {:mvn/version "2.0.1"}}
 
  :aliases
